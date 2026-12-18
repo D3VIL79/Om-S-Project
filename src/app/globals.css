@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-poppins), "Poppins", sans-serif;
+  --font-teko: var(--font-teko), "Teko", sans-serif;
+  --color-gold: #b19777;
+  --color-gold-dark: #9a7951;
+  --color-ink: #191514;
+  --color-muted: #888888;
+  --color-footer: #252531;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  color: #191514;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  color: #f3f4f6;
+  background-color: #0b0f17;
+}
+
+.font-teko {
+  font-family: var(--font-teko), "Teko", sans-serif;
+}
+
+.years-clip-text {
+  background-image: url("/images/exp.jpg");
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dots-bg {
+  background-image: url("/images/dots.webp");
+  background-repeat: repeat;
+}
+
+html.dark .dots-bg {
+  background-color: #0b0f17;
+  background-image: radial-gradient(rgba(177, 151, 119, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.milestone-bg {
+  background-image: url("/images/milestone-bg.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Custom sleek button sweep matching the reference btn-curve aesthetic */
+.btn-curve {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 35px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.btn-curve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.btn-curve:hover::after {
+  transform: translateY(0);
+}
+
+.btn-curve-light {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn-curve-light::after {
+  background-color: #ffffff;
+}
+
+.btn-curve-light:hover {
+  color: #191514;
+}
+
+.btn-curve-gold {
+  background-color: #b19777;
+  border: 1px solid #b19777;
+  color: #ffffff;
+}
+
+.btn-curve-gold::after {
+  background-color: #191514;
+}
+
+html.dark .btn-curve-gold::after {
+  background-color: #ffffff;
+}
+
+.btn-curve-gold:hover {
+  border-color: #191514;
+  color: #ffffff;
+}
+
+html.dark .btn-curve-gold:hover {
+  border-color: #ffffff;
+  color: #191514;
+}
+
+/* Water Wave Theme Transition using View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: water-wave-reveal 0.95s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@keyframes water-wave-reveal {
+  0% {
+    clip-path: polygon(
+      0% 106%,
+      10% 103%,
+      20% 107%,
+      30% 102%,
+      40% 106%,
+      50% 103%,
+      60% 107%,
+      70% 102%,
+      80% 106%,
+      90% 103%,
+      100% 106%,
+      100% 110%,
+      0% 110%
+    );
+  }
+  25% {
+    clip-path: polygon(
+      0% 79%,
+      10% 74%,
+      20% 79%,
+      30% 82%,
+      40% 76%,
+      50% 72%,
+      60% 78%,
+      70% 82%,
+      80% 76%,
+      90% 73%,
+      100% 78%,
+      100% 105%,
+      0% 105%
+    );
+  }
+  50% {
+    clip-path: polygon(
+      0% 48%,
+      10% 53%,
+      20% 47%,
+      30% 43%,
+      40% 49%,
+      50% 54%,
+      60% 48%,
+      70% 44%,
+      80% 50%,
+      90% 53%,
+      100% 47%,
+      100% 105%,
+      0% 105%
+    );
+  }
+  75% {
+    clip-path: polygon(
+      0% 22%,
+      10% 17%,
+      20% 22%,
+      30% 25%,
+      40% 19%,
+      50% 15%,
+      60% 21%,
+      70% 25%,
+      80% 19%,
+      90% 16%,
+      100% 21%,
+      100% 105%,
+      0% 105%
+    );
+  }
+  100% {
+    clip-path: polygon(
+      0% -12%,
+      10% -14%,
+      20% -10%,
+      30% -14%,
+      40% -11%,
+      50% -15%,
+      60% -11%,
+      70% -14%,
+      80% -10%,
+      90% -14%,
+      100% -12%,
+      100% 105%,
+      0% 105%
+    );
+  }
+}

@@ -33,7 +33,7 @@ export function useTheme() {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<ThemeMode>("day");
+  const [theme, setTheme] = useState<ThemeMode>("night");
   const [wave, setWave] = useState<WaveEffectState | null>(null);
 
   const applyThemeClass = useCallback((next: ThemeMode) => {
@@ -44,7 +44,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove("dark");
     }
     try {
-      localStorage.setItem("patil-theme", next);
+      localStorage.setItem("patil-theme-v2", next);
     } catch {
       // ignore storage errors
     }
@@ -52,13 +52,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("patil-theme") as ThemeMode | null;
-      if (saved === "night" || saved === "day") {
-        setTheme(saved);
-        applyThemeClass(saved);
+      const saved = localStorage.getItem("patil-theme-v2") as ThemeMode | null;
+      if (saved === "day") {
+        setTheme("day");
+        applyThemeClass("day");
+      } else {
+        setTheme("night");
+        applyThemeClass("night");
       }
     } catch {
-      // ignore
+      setTheme("night");
+      applyThemeClass("night");
     }
   }, [applyThemeClass]);
 

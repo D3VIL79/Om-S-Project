@@ -68,6 +68,7 @@ export interface ProjectDetailData {
   mapPlanImage?: string;
   mapPlanHeading?: string;
   showWalkthroughSection: boolean;
+  show3DModel?: boolean;
 }
 
 export const ONGOING_PROJECTS_SECTION = {
@@ -434,7 +435,7 @@ export const INDIRA_MAI_NAGAR_DATA: ProjectDetailData = {
   overviewParagraphs: [
     "Indira Mai Nagar (इंदिरा माई नगर) by Patil Group (Since 1982) brings thoughtfully designed residential plots, wide internal avenues, landscaped community parks, and dedicated amenity spaces to Tal. Shahada, Dist. Nandurbar.",
     "Connected directly by 30.00m R.P. Road, 24.00m wide road, and 15.00m wide Shiv Road, the master plan balances effortless vehicular circulation with tree-lined walkways, a serene temple & amphitheater plaza, lotus fountain courtyard, open-air gym, and children's sports turf.",
-    "Designed by Architect Ishan Patil with solar-powered site office facilities, dedicated visitor parking, and well-proportioned plots, Indira Mai Nagar offers families a secure, future-ready address crafted with Patil Group's signature quality and trust.",
+    "Designed by Architect Ishan Patil with solar-powered site office facilities, dedicated visitor parking, and well-proportioned plots, Indira Mai Nagar offers families a secure, future-ready address crafted with Patil Group's signature quality and trust. Explore the interactive 3D scale model below to inspect the entrance welcome arch, road hierarchy, temple & amphitheater courtyard, sports turf, and solar clubhouse from every angle.",
   ],
   siteAddressPinImage: "/projects/goda-spandan/apartment.webp",
   siteAddressText:
@@ -443,6 +444,7 @@ export const INDIRA_MAI_NAGAR_DATA: ProjectDetailData = {
     "https://www.google.com/maps/search/?api=1&query=Shahada+Nandurbar+Maharashtra",
   architectCredit: "Project By: PATIL GROUP (Since 1982) | Architect: ISHAN PATIL",
   showWalkthroughSection: true,
+  show3DModel: true,
   walkthroughVideo: {
     sectionHeading: "ADVERTISING VIDEO & WALKTHROUGH",
     videoSrc: "/projects/imn/imn-walkthrough.mp4",

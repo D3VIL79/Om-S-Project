@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, X, ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -9,6 +10,15 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import InfoModal from "./InfoModal";
 import { ProjectDetailData } from "@/data/projectsData";
+
+const IndiraMaiNagar3DModel = dynamic(() => import("./IndiraMaiNagar3DModel"), {
+  ssr: false,
+  loading: () => (
+    <div className="mt-10 h-[360px] sm:h-[460px] bg-[#131a27] border border-white/10 flex items-center justify-center text-white/70 text-[14px]">
+      Loading interactive 3D township model...
+    </div>
+  ),
+});
 
 type FilterTab =
   | "all"
@@ -223,6 +233,9 @@ export default function ProjectDetailTemplate({
                     ))}
                   </div>
                 </div>
+
+                {/* Interactive 3D Township Model embedded in Indira Mai Nagar description */}
+                {project.show3DModel && <IndiraMaiNagar3DModel />}
 
                 {/* Site Address & Registration / Architect Card */}
                 <div className="mt-10 bg-white dark:bg-[#131a27] p-6 sm:p-8 shadow-sm border border-black/5 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-6">

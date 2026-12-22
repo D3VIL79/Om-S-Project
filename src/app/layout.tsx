@@ -35,9 +35,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${teko.variable}`}
+      className={`${poppins.variable} ${teko.variable} dark`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('patil-theme-v2');if(t==='day'){document.documentElement.classList.remove('dark');}else{document.documentElement.classList.add('dark');}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased selection:bg-[#b19777] selection:text-white">
         <ThemeProvider>
           <SiteProvider>{children}</SiteProvider>

@@ -21,10 +21,18 @@ export default function Navbar() {
   const { setCarouselIndex, highlightMilestone, openModal } = useSite();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => {
+      const y =
+        window.scrollY ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      setScrolled(y > 20);
+    };
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () =>
+      window.removeEventListener("scroll", onScroll, { capture: true });
   }, []);
 
   useEffect(() => {
@@ -116,20 +124,22 @@ export default function Navbar() {
     }
   };
 
-  const isLightHeader = scrolled && theme === "day";
+  const isLightHeader = scrolled && theme === "day" && !mobileOpen;
 
   return (
     <header
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        mobileOpen
+          ? "bg-[#1b2232] text-white border-b border-white/10 py-2"
+          : scrolled
           ? theme === "night"
             ? "bg-[#101624]/95 backdrop-blur-md text-white shadow-[0px_10px_30px_rgba(0,0,0,0.45)] border-b border-white/10 py-2"
             : "bg-white text-[#191514] shadow-[0px_10px_30px_rgba(37,37,49,0.1)] py-2"
           : "bg-transparent text-white border-b border-white/15 py-2.5"
       }`}
     >
-      <div className="max-w-[1170px] mx-auto px-4 flex items-center justify-between min-h-[70px]">
+      <div className="max-w-[1170px] mx-auto px-4 flex items-center justify-between min-h-[64px] sm:min-h-[70px]">
         <a
           href="#top"
           onClick={(e) => {
@@ -141,15 +151,15 @@ export default function Navbar() {
           <img
             src="/images/logo-patil-group.png"
             alt="Patil Group Since 1982"
-            className={`h-[54px] sm:h-[62px] w-auto object-contain transition-all duration-300 ${
+            className={`h-[48px] sm:h-[56px] xl:h-[62px] w-auto object-contain transition-all duration-300 ${
               isLightHeader ? "brightness-0" : ""
             }`}
           />
         </a>
 
         {/* Desktop Nav + Theme Switcher */}
-        <div className="hidden lg:flex items-center gap-5">
-          <nav className="flex items-center gap-5 xl:gap-6">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-5">
+          <nav className="flex items-center gap-3.5 xl:gap-6">
             {NAV_ITEMS.map((item) => {
               const isOpen = openDropdown === item.label;
               const isWideGrid =
@@ -170,7 +180,7 @@ export default function Navbar() {
                     type="button"
                     onClick={(e) => handleTopItemClick(e, item)}
                     aria-expanded={item.dropdownItems ? isOpen : undefined}
-                    className={`group inline-flex items-center gap-1 py-2 text-[13px] font-medium tracking-[0.7px] transition-colors duration-200 hover:text-[#b19777] whitespace-nowrap cursor-pointer ${
+                    className={`group inline-flex items-center gap-1 py-2 text-[12px] xl:text-[13px] font-medium tracking-[0.4px] xl:tracking-[0.7px] transition-colors duration-200 hover:text-[#b19777] whitespace-nowrap cursor-pointer ${
                       isLightHeader ? "text-[#191514]" : "text-white"
                     } ${isOpen ? "text-[#b19777]" : ""}`}
                   >

@@ -32,14 +32,14 @@ export default function OngoingProjectsSection() {
           {ONGOING_PROJECTS_SECTION.projects.map((project, idx) => (
             <motion.div
               key={project.slug}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0.9, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: idx * 0.12 }}
-              className="group"
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              className="group flex flex-col"
             >
-              <Link href={project.href} className="block">
-                <div className="w-full h-[360px] sm:h-[440px] md:h-[480px] overflow-hidden bg-[#1b1b24]">
+              <Link href={project.href} className="flex-1 flex flex-col">
+                <div className="w-full h-[250px] sm:h-[380px] md:h-[420px] lg:h-[480px] overflow-hidden bg-[#1b1b24]">
                   <img
                     src={project.coverImage}
                     alt={project.name}
@@ -47,16 +47,16 @@ export default function OngoingProjectsSection() {
                   />
                 </div>
 
-                <div className="mt-[30px] text-center px-2">
+                <div className="mt-6 sm:mt-[30px] text-center px-2">
                   <div className="flex justify-center">
                     <img
                       src={project.logoImage}
                       alt={`${project.name} Logo`}
-                      className="h-[84px] w-[300px] object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-[68px] sm:h-[84px] w-[240px] sm:w-[300px] max-w-full object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
 
-                  <h5 className="mt-4 text-[16px] font-semibold leading-[1.6] tracking-[0.4px] uppercase text-white group-hover:text-[#b19777] transition-colors">
+                  <h5 className="mt-4 text-[14px] sm:text-[16px] font-semibold leading-[1.6] tracking-[0.4px] uppercase text-white group-hover:text-[#b19777] transition-colors">
                     {project.taglineLine1}
                     <br />
                     {project.taglineLine2}

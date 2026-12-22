@@ -80,30 +80,30 @@ export default function ProjectDetailTemplate({
   const showLocation = activeFilter === "all" || activeFilter === "location";
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#0b0f17] text-[#191514] dark:text-[#f3f4f6] transition-colors">
+    <main className="min-h-screen overflow-x-clip bg-white dark:bg-[#0b0f17] text-[#191514] dark:text-[#f3f4f6] transition-colors">
       <Navbar />
 
       {/* Hero Banner (.pages-header) */}
       <header
-        className="relative h-[45vh] sm:h-[55vh] min-h-[360px] flex items-center justify-center bg-cover bg-center md:bg-fixed overflow-hidden"
+        className="relative h-[42vh] sm:h-[52vh] min-h-[300px] sm:min-h-[380px] flex items-center justify-center bg-cover bg-center md:bg-fixed overflow-hidden"
         style={{ backgroundImage: `url('${project.heroBackground}')` }}
       >
         <div className="absolute inset-0 bg-[#02050b]/55 dark:bg-[#02050b]/70" />
-        <div className="relative z-10 text-center px-4 pt-12">
+        <div className="relative z-10 text-center px-4 pt-16 sm:pt-14">
           <motion.img
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
             src={project.heroLogo}
             alt={project.heroLogoAlt}
-            className="w-[260px] sm:w-[350px] max-h-[150px] object-contain mx-auto"
+            className="w-[220px] sm:w-[330px] max-w-[80vw] max-h-[130px] sm:max-h-[150px] object-contain mx-auto"
           />
         </div>
       </header>
 
       {/* Paper Textured Project Section */}
       <section
-        className="py-[29px] pb-[70px] bg-[#fafafa] dark:bg-[#0b0f17] bg-repeat transition-colors"
+        className="py-[29px] pb-[70px] bg-[#fafafa] dark:bg-[#0b0f17] bg-repeat transition-colors overflow-x-clip"
         style={{
           backgroundImage: "var(--paper-bg, url('/projects/goda-spandan/paper-texture.webp'))",
         }}
@@ -128,7 +128,7 @@ export default function ProjectDetailTemplate({
 
           {/* Filter Pill Bar (.filtering .filter.box) */}
           <div className="bg-white dark:bg-[#131a27] shadow-[0px_10px_30px_rgba(0,0,0,0.1)] p-[9px] mb-10 border border-transparent dark:border-white/10">
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2 sm:gap-3">
               {filterButtons.map((btn) => {
                 const isActive = activeFilter === btn.key;
                 return (
@@ -136,14 +136,14 @@ export default function ProjectDetailTemplate({
                     key={btn.key}
                     type="button"
                     onClick={() => setActiveFilter(btn.key)}
-                    className={`min-w-[155px] sm:min-w-[165px] px-3 py-2 rounded-[5px] text-[12px] sm:text-[13px] font-semibold tracking-[1px] uppercase inline-flex items-center justify-center gap-2 transition-all cursor-pointer border ${
+                    className={`w-full sm:w-auto sm:min-w-[165px] px-2.5 sm:px-3 py-2 rounded-[5px] text-[11px] sm:text-[13px] font-semibold tracking-[0.6px] sm:tracking-[1px] uppercase inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer border ${
                       isActive
                         ? "bg-[#191514] text-white border-[#191514] dark:bg-[#b19777] dark:text-[#191514] dark:border-[#b19777]"
                         : "bg-white dark:bg-[#1a2233] text-[#191514] dark:text-white border-black/5 dark:border-white/10 hover:border-[#4db7ac]"
                     }`}
                   >
                     <span className="w-[6px] h-[6px] rounded-full bg-[#4db7ac] shrink-0" />
-                    <span>{btn.label}</span>
+                    <span className="truncate">{btn.label}</span>
                   </button>
                 );
               })}
@@ -153,7 +153,7 @@ export default function ProjectDetailTemplate({
                 href={project.brochureHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-w-[155px] sm:min-w-[165px] px-3 py-2 rounded-[5px] text-[12px] sm:text-[13px] font-semibold tracking-[1px] uppercase inline-flex items-center justify-center gap-2 bg-white dark:bg-[#1a2233] text-[#191514] dark:text-white border border-black/5 dark:border-white/10 hover:border-[#4db7ac] hover:text-[#4db7ac] transition-all"
+                className="col-span-2 sm:col-span-1 w-full sm:w-auto sm:min-w-[165px] px-3 py-2 rounded-[5px] text-[11px] sm:text-[13px] font-semibold tracking-[0.6px] sm:tracking-[1px] uppercase inline-flex items-center justify-center gap-2 bg-white dark:bg-[#1a2233] text-[#191514] dark:text-white border border-black/5 dark:border-white/10 hover:border-[#4db7ac] hover:text-[#4db7ac] transition-all"
               >
                 <Download size={14} className="text-[#4db7ac]" />
                 <span>{project.brochureLabel}</span>
@@ -257,7 +257,7 @@ export default function ProjectDetailTemplate({
                         <img
                           src={project.reraImage}
                           alt={project.reraAlt || "MahaRERA Registration"}
-                          className="w-[280px] sm:w-[300px] h-auto object-contain rounded-sm"
+                          className="w-full max-w-[280px] sm:max-w-[300px] h-auto object-contain rounded-sm"
                         />
                       </div>
                     )}
@@ -321,15 +321,15 @@ export default function ProjectDetailTemplate({
                 PROJECT GALLERY
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5">
                 {project.galleryImages.map((img, idx) => {
                   const colSpan =
                     img.span === "col-7"
-                      ? "sm:col-span-7"
+                      ? "sm:col-span-7 sm:h-[320px] md:h-[400px]"
                       : img.span === "col-5"
-                      ? "sm:col-span-5"
+                      ? "sm:col-span-5 sm:h-[320px] md:h-[400px]"
                       : img.span === "col-6"
-                      ? "sm:col-span-6"
+                      ? "sm:col-span-6 sm:h-[260px] md:h-[340px]"
                       : "sm:col-span-12";
                   return (
                     <div
@@ -430,7 +430,7 @@ export default function ProjectDetailTemplate({
                       <img
                         src={project.masterLayoutImage}
                         alt={project.masterLayoutHeading}
-                        className="w-full h-[330px] object-cover hover:scale-[1.02] transition-transform duration-500"
+                        className="w-full h-[230px] sm:h-[330px] object-cover hover:scale-[1.02] transition-transform duration-500"
                       />
                     </div>
                   </div>
@@ -443,9 +443,8 @@ export default function ProjectDetailTemplate({
                       <iframe
                         src={project.locationMapEmbedUrl}
                         title={`${project.slug} location map`}
-                        height="330"
                         loading="lazy"
-                        className="w-full border-0"
+                        className="w-full h-[230px] sm:h-[330px] border-0"
                         allowFullScreen
                         referrerPolicy="no-referrer-when-downgrade"
                       />

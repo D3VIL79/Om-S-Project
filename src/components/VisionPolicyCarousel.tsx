@@ -18,19 +18,19 @@ function SlideCard({
   return (
     <div
       onClick={onClick}
-      className={`relative min-h-[490px] sm:min-h-[515px] py-8 bg-cover bg-center flex items-center justify-center transition-all duration-500 ${
+      className={`relative min-h-[420px] sm:min-h-[515px] py-5 sm:py-8 bg-cover bg-center flex items-center justify-center transition-all duration-500 ${
         isCenter ? "cursor-default" : "cursor-pointer opacity-95 hover:opacity-100"
       }`}
       style={{ backgroundImage: `url('${slide.image}')` }}
     >
-      <div className="w-[calc(100%-36px)] sm:w-[calc(100%-60px)] min-h-[420px] sm:min-h-[435px] bg-white/[0.84] dark:bg-[#111826]/88 backdrop-blur-[2px] px-5 sm:px-8 py-5 sm:py-6 flex flex-col justify-start shadow-sm border border-transparent dark:border-white/10 transition-colors">
-        <span className="text-[14px] sm:text-[15px] font-semibold uppercase tracking-[0.5px] text-[#191514] dark:text-white/90">
+      <div className="w-[calc(100%-24px)] sm:w-[calc(100%-60px)] min-h-[370px] sm:min-h-[435px] bg-white/[0.84] dark:bg-[#111826]/88 backdrop-blur-[2px] px-4 sm:px-8 py-5 sm:py-6 flex flex-col justify-start shadow-sm border border-transparent dark:border-white/10 transition-colors">
+        <span className="text-[13px] sm:text-[15px] font-semibold uppercase tracking-[0.5px] text-[#191514] dark:text-white/90">
           {slide.eyebrow}
         </span>
-        <h2 className="text-[24px] sm:text-[31px] font-bold uppercase text-[#9a7951] dark:text-[#d4b892] leading-[1.2] mt-0.5 mb-3.5 tracking-[0.3px]">
+        <h2 className="text-[22px] sm:text-[31px] font-bold uppercase text-[#9a7951] dark:text-[#d4b892] leading-[1.2] mt-0.5 mb-3 sm:mb-3.5 tracking-[0.3px]">
           {slide.title}
         </h2>
-        <p className="text-[13px] sm:text-[13.5px] leading-[1.78] text-[#191514] dark:text-[#d1d5db] font-normal">
+        <p className="text-[12.5px] sm:text-[13.5px] leading-[1.75] text-[#191514] dark:text-[#d1d5db] font-normal">
           {slide.body}
         </p>
       </div>

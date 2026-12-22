@@ -15,7 +15,7 @@ export default function WhatsAppFloat() {
       animate={{ scale: 1, opacity: 1 }}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.95 }}
-      className="group fixed bottom-[32px] right-[32px] sm:bottom-[40px] sm:right-[40px] z-50 w-[50px] h-[50px] rounded-full bg-[#25d366] text-white shadow-[2px_2px_6px_rgba(0,0,0,0.28)] flex items-center justify-center"
+      className="group fixed bottom-[20px] right-[20px] sm:bottom-[40px] sm:right-[40px] z-50 w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full bg-[#25d366] text-white shadow-[2px_2px_6px_rgba(0,0,0,0.28)] flex items-center justify-center"
     >
       <span className="pointer-events-none absolute right-[60px] whitespace-nowrap rounded bg-[#191514] text-white text-[12px] px-2.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
         {WHATSAPP_NUMBER_DISPLAY}

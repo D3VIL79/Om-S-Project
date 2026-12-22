@@ -44,10 +44,10 @@ export default function MilestonesSection() {
     >
       <div className="max-w-[1170px] mx-auto px-4">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.5 }}
           className="text-center max-w-[820px] mx-auto mb-12"
         >
           <h3 className="text-[28px] sm:text-[35px] font-semibold uppercase tracking-[0.5px] text-white">
@@ -59,11 +59,11 @@ export default function MilestonesSection() {
         </motion.div>
 
         {/* 3x3 Grid + Centered 2-item bottom row matching reference layout */}
-        <div className="max-w-[960px] mx-auto space-y-6 sm:space-y-8">
+        <div className="max-w-[960px] mx-auto space-y-5 sm:space-y-8">
           {MILESTONES_CONTENT.rows.map((row, rIdx) => (
             <div
               key={rIdx}
-              className="grid grid-cols-1 sm:grid-cols-3 items-center gap-y-4"
+              className="grid grid-cols-1 sm:grid-cols-3 items-center gap-y-4 border-b border-white/10 sm:border-b-0 pb-4 sm:pb-0 last:border-b-0"
             >
               {row.map((item, cIdx) => (
                 <MilestoneLogo
@@ -76,7 +76,7 @@ export default function MilestonesSection() {
             </div>
           ))}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 items-center max-w-[640px] mx-auto gap-y-4 pt-1">
+          <div className="grid grid-cols-2 items-center max-w-[640px] mx-auto gap-y-4 pt-1">
             {MILESTONES_CONTENT.bottomRow.map((item, cIdx) => (
               <MilestoneLogo
                 key={item.name}

@@ -14,18 +14,18 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="relative w-full h-screen min-h-[680px] max-h-[960px] flex items-center justify-center bg-cover bg-center bg-no-repeat overflow-hidden"
+      className="relative w-full min-h-[100svh] max-h-[960px] flex items-center justify-center bg-cover bg-center bg-no-repeat overflow-hidden"
       style={{ backgroundImage: `url('${HERO_CONTENT.backgroundImage}')` }}
     >
       {/* Overlay adapts smoothly between Day and Night */}
       <div className="absolute inset-0 bg-black/50 dark:bg-[#050811]/65 transition-colors duration-300 pointer-events-none" />
 
-      <div className="relative z-10 max-w-[1140px] mx-auto px-5 text-center text-white pt-14">
+      <div className="relative z-10 max-w-[1140px] mx-auto px-5 text-center text-white pt-20 pb-10">
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[26px] sm:text-[34px] md:text-[42px] font-semibold leading-[1.35] tracking-[0.5px] uppercase"
+          className="text-[22px] sm:text-[34px] md:text-[42px] font-semibold leading-[1.35] tracking-[0.5px] uppercase"
         >
           {HERO_CONTENT.headingLine1}
           <br />

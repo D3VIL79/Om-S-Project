@@ -19,7 +19,6 @@ body {
   font-family: var(--font-poppins), "Poppins", sans-serif;
   color: #191514;
   background-color: #ffffff;
-  overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 

@@ -10,7 +10,7 @@ import InfoModal from "@/components/InfoModal";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-[#0b0f17] text-[#191514] dark:text-[#f3f4f6] transition-colors">
+    <main className="min-h-screen overflow-x-clip bg-white dark:bg-[#0b0f17] text-[#191514] dark:text-[#f3f4f6] transition-colors">
       <Navbar />
       <HeroSection />
       <AboutSection />

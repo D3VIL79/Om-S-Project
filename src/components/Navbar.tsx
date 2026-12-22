@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon, ChevronDown } from "lucide-react";
 import { NAV_ITEMS, DropdownSubItem, NavItem } from "@/data/siteContent";
@@ -13,6 +14,8 @@ export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const { theme, toggleTheme } = useTheme();
   const { setCarouselIndex, highlightMilestone, openModal } = useSite();
@@ -45,6 +48,16 @@ export default function Navbar() {
   }, []);
 
   const scrollToSection = (selector: string) => {
+    if (selector === "#contact-footer") {
+      document
+        .querySelector(selector)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (pathname !== "/") {
+      router.push(selector === "#top" ? "/" : `/${selector}`);
+      return;
+    }
     if (selector === "#top") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -59,7 +72,9 @@ export default function Navbar() {
     setOpenDropdown(null);
     setMobileOpen(false);
     const { action } = sub;
-    if (action.type === "scroll") {
+    if (action.type === "route") {
+      router.push(action.href);
+    } else if (action.type === "scroll") {
       scrollToSection(action.target);
     } else if (action.type === "slide") {
       setCarouselIndex(action.slideIndex);

@@ -37,3 +37,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw large source media (web-optimized copies live under public/projects/imn/)
+/IMN Layout Walk-through.mp4
+/IMN Layout Walk-through.pdf
+/IMN Cover Image.png

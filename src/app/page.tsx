@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
+import OngoingProjectsSection from "@/components/OngoingProjectsSection";
 import VisionPolicyCarousel from "@/components/VisionPolicyCarousel";
 import MilestonesSection from "@/components/MilestonesSection";
 import Footer from "@/components/Footer";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Navbar />
       <HeroSection />
       <AboutSection />
+      <OngoingProjectsSection />
       <VisionPolicyCarousel />
       <MilestonesSection />
       <Footer />

@@ -3,6 +3,7 @@ export interface DropdownSubItem {
   description?: string;
   action:
     | { type: "scroll"; target: string }
+    | { type: "route"; href: string }
     | { type: "slide"; target: string; slideIndex: number }
     | { type: "milestone"; milestoneName: string }
     | { type: "modal"; modalKey: ModalKey };
@@ -93,14 +94,19 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Ongoing Projects",
     dropdownItems: [
       {
-        label: "Goda Spandan",
-        description: "Near Someshwar Temple, Gangapur Road",
-        action: { type: "modal", modalKey: "goda-spandan" },
+        label: "All Ongoing Projects",
+        description: "Explore our current developments",
+        action: { type: "scroll", target: "#ongoing-projects" },
       },
       {
-        label: "Prangan",
-        description: "Serene Meadows, Gangapur Road",
-        action: { type: "modal", modalKey: "prangan" },
+        label: "Goda Spandan",
+        description: "Near Someshwar Temple, Gangapur Road, Nashik",
+        action: { type: "route", href: "/goda-spandan" },
+      },
+      {
+        label: "Indira Mai Nagar",
+        description: "Tal. Shahada, Dist. Nandurbar, Maharashtra",
+        action: { type: "route", href: "/indiramainagar" },
       },
     ],
   },

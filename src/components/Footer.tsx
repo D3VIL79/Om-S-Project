@@ -1,10 +1,13 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { FOOTER_CONTENT } from "@/data/siteContent";
 import { useSite } from "./SiteContext";
 
 export default function Footer() {
   const { openModal } = useSite();
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -16,6 +19,16 @@ export default function Footer() {
       return;
     }
     if ("href" in link && link.href) {
+      if (link.href === "#contact-footer") {
+        document
+          .querySelector(link.href)
+          ?.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (pathname !== "/") {
+        router.push(link.href === "#top" ? "/" : `/${link.href}`);
+        return;
+      }
       if (link.href === "#top") {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
